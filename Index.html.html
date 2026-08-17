@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharad Mendhe — Software Developer Portfolio</title>
+<meta name="description" content="Portfolio of Sharad Mendhe, a B.Voc Software Development student from Nagpur, Maharashtra, skilled in C, PHP, HTML, CSS, JavaScript, SQL, MySQL and Jira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070b14;
+    --bg-1:#0c1220;
+    --bg-2:#111a2d;
+    --line:rgba(148,178,224,0.14);
+    --cyan:#34e0e8;
+    --blue:#4f7fff;
+    --text-hi:#eaf1fb;
+    --text-md:#a9b8d1;
+    --text-lo:#6b7994;
+    --glass:rgba(20,28,46,0.55);
+    --glass-border:rgba(120,160,220,0.16);
+    --radius:14px;
+    --mono:'JetBrains Mono', monospace;
+    --disp:'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  body{
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(79,127,255,0.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, rgba(52,224,232,0.10), transparent 55%),
+      var(--bg-0);
+    color:var(--text-md);
+    font-family:var(--disp);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  section{padding:110px 0;}
+  h1,h2,h3{font-family:var(--disp); color:var(--text-hi); letter-spacing:-0.01em;}
+  .mono{font-family:var(--mono);}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--cyan); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:linear-gradient(90deg,var(--cyan),transparent);}
+  .section-title{font-size:clamp(26px,3.4vw,38px); font-weight:600; margin-bottom:14px;}
+  .section-sub{color:var(--text-lo); max-width:560px; margin-bottom:52px; font-size:15.5px;}
+
+  ::selection{background:rgba(52,224,232,0.28); color:#fff;}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px;}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:rgba(7,11,20,0.72); border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .brand{font-family:var(--mono); font-size:15px; color:var(--text-hi); font-weight:600; display:flex; align-items:center; gap:8px;}
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan);}
+  .navlinks{display:flex; gap:30px; font-family:var(--mono); font-size:13px; color:var(--text-md);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--cyan);}
+  .navlinks{display:none;}
+  @media(min-width:820px){.navlinks{display:flex;}}
+  .nav-cta{
+    font-family:var(--mono); font-size:12.5px; padding:9px 16px; border-radius:8px;
+    border:1px solid var(--glass-border); color:var(--text-hi); transition:.2s;
+  }
+  .nav-cta:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* HERO — terminal window signature */
+  .hero{padding:168px 0 100px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1fr; gap:40px;}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr 0.95fr; align-items:center;}}
+  .hero-kicker{font-family:var(--mono); font-size:13px; color:var(--cyan); letter-spacing:.1em; text-transform:uppercase; margin-bottom:20px;}
+  .hero h1{font-size:clamp(38px,5.6vw,64px); line-height:1.05; font-weight:700; margin-bottom:16px;}
+  .hero h1 span{
+    background:linear-gradient(100deg,var(--cyan),var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-role{font-family:var(--mono); font-size:15px; color:var(--text-md); margin-bottom:22px;}
+  .hero-role .cursor{display:inline-block; width:8px; height:16px; background:var(--cyan); margin-left:2px; animation:blink 1.1s steps(1) infinite; vertical-align:-2px;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero-desc{max-width:480px; color:var(--text-md); font-size:15.5px; margin-bottom:34px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px;}
+  .btn{
+    font-family:var(--mono); font-size:13.5px; padding:13px 22px; border-radius:9px; font-weight:500;
+    display:inline-flex; align-items:center; gap:8px; transition:.2s; cursor:pointer;
+  }
+  .btn-primary{background:linear-gradient(100deg,var(--cyan),var(--blue)); color:#04101c; box-shadow:0 8px 24px -8px rgba(79,127,255,0.55);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(79,127,255,0.7);}
+  .btn-ghost{border:1px solid var(--glass-border); color:var(--text-hi);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+  .badges{display:flex; flex-wrap:wrap; gap:9px;}
+  .badge{
+    font-family:var(--mono); font-size:12px; color:var(--text-md); border:1px solid var(--glass-border);
+    background:var(--glass); padding:6px 12px; border-radius:20px;
+  }
+
+  /* terminal card */
+  .terminal{
+    background:linear-gradient(180deg,var(--bg-2),var(--bg-1));
+    border:1px solid var(--glass-border); border-radius:var(--radius);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.03);
+    overflow:hidden;
+  }
+  .term-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.02);}
+  .term-dot{width:10px; height:10px; border-radius:50%;}
+  .term-bar .term-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-lo);}
+  .term-body{padding:22px 20px; font-family:var(--mono); font-size:13.2px; color:var(--text-md); min-height:230px;}
+  .term-line{margin-bottom:9px; opacity:0; animation:reveal .4s ease forwards;}
+  .term-line .prompt{color:var(--cyan);}
+  .term-line .key{color:#89a6ff;}
+  .term-line .str{color:#7ee6c4;}
+  @keyframes reveal{to{opacity:1;}}
+
+  /* STATS */
+  .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:44px;}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr);}}
+  .stat{background:var(--glass); border:1px solid var(--glass-border); border-radius:12px; padding:18px 16px; text-align:left;}
+  .stat .num{font-family:var(--disp); font-size:22px; color:var(--text-hi); font-weight:700;}
+  .stat .lbl{font-family:var(--mono); font-size:11.5px; color:var(--text-lo); margin-top:4px; text-transform:uppercase; letter-spacing:.05em;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:48px;}
+  @media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;}}
+  .about-text p{color:var(--text-md); font-size:15.5px; margin-bottom:16px;}
+
+  /* CARD base */
+  .card{
+    background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius);
+    padding:24px; transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-4px); border-color:rgba(52,224,232,0.35); box-shadow:0 20px 40px -18px rgba(52,224,232,0.25);}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media(min-width:700px){.skills-grid{grid-template-columns:repeat(3,1fr);}}
+  .skill-card{display:flex; flex-direction:column; gap:10px;}
+  .skill-top{display:flex; align-items:center; justify-content:space-between;}
+  .skill-name{font-family:var(--disp); font-weight:600; color:var(--text-hi); font-size:15px;}
+  .level{
+    font-family:var(--mono); font-size:10.5px; padding:3px 9px; border-radius:20px; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .level-basic{background:rgba(79,127,255,0.15); color:#8fb0ff; border:1px solid rgba(79,127,255,0.3);}
+  .level-intermediate{background:rgba(52,224,232,0.15); color:var(--cyan); border:1px solid rgba(52,224,232,0.3);}
+  .level-familiar{background:rgba(255,255,255,0.06); color:var(--text-lo); border:1px solid var(--glass-border);}
+  .skill-bar{height:4px; border-radius:4px; background:rgba(255,255,255,0.06); overflow:hidden;}
+  .skill-bar span{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--blue),var(--cyan));}
+
+  /* PROJECT MGMT / JIRA */
+  .jira-card{display:flex; flex-direction:column; gap:16px; align-items:flex-start;}
+  @media(min-width:760px){.jira-card{flex-direction:row; align-items:center;}}
+  .jira-icon{
+    width:56px; height:56px; border-radius:12px; flex-shrink:0;
+    background:linear-gradient(135deg,#4f7fff,#34e0e8); display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-weight:700; color:#04101c; font-size:20px;
+  }
+  .jira-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+
+  /* TIMELINE */
+  .timeline{position:relative; padding-left:28px; border-left:1px solid var(--glass-border);}
+  .tl-item{position:relative; padding-bottom:38px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-33.5px; top:4px; width:10px; height:10px; border-radius:50%;
+    background:var(--bg-0); border:2px solid var(--cyan); box-shadow:0 0 0 4px rgba(52,224,232,0.12);
+  }
+  .tl-tag{font-family:var(--mono); font-size:11.5px; color:var(--cyan); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; display:block;}
+  .tl-item h3{font-size:18px; margin-bottom:4px;}
+  .tl-item .tl-org{color:var(--text-md); font-size:14px; margin-bottom:8px;}
+  .tl-metrics{display:flex; gap:10px; flex-wrap:wrap;}
+  .tl-metric{font-family:var(--mono); font-size:12px; color:var(--text-hi); background:var(--glass); border:1px solid var(--glass-border); padding:5px 10px; border-radius:8px;}
+
+  /* NASSCOM achievement */
+  .achieve{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:640px){.achieve{grid-template-columns:1fr 1fr;}}
+  .achieve-card{text-align:center; padding:30px 20px;}
+  .achieve-num{font-family:var(--disp); font-size:40px; font-weight:700; color:var(--text-hi); margin-bottom:6px;}
+  .achieve-num span{color:var(--cyan);}
+  .achieve-lbl{font-family:var(--mono); font-size:12px; color:var(--text-lo); text-transform:uppercase; letter-spacing:.05em;}
+
+  /* INTEREST / STRENGTH / HOBBY GRIDS */
+  .chip-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media(min-width:700px){.chip-grid{grid-template-columns:repeat(3,1fr);}}
+  .chip-card{display:flex; align-items:center; gap:12px; padding:18px;}
+  .chip-icon{
+    width:40px; height:40px; border-radius:10px; background:rgba(52,224,232,0.1); border:1px solid rgba(52,224,232,0.25);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:17px;
+  }
+  .chip-label{font-size:14px; color:var(--text-hi); font-weight:500;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  @media(min-width:720px){.proj-grid{grid-template-columns:repeat(2,1fr);}}
+  .proj-card{display:flex; flex-direction:column; gap:14px;}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .proj-name{font-size:17px; color:var(--text-hi); font-weight:600;}
+  .placeholder-tag{
+    font-family:var(--mono); font-size:10px; color:#ffcf87; background:rgba(255,207,135,0.1); border:1px solid rgba(255,207,135,0.3);
+    padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap;
+  }
+  .proj-desc{font-size:14px; color:var(--text-md);}
+  .proj-tech{display:flex; flex-wrap:wrap; gap:7px;}
+  .proj-links{display:flex; gap:12px; margin-top:auto; padding-top:6px;}
+  .proj-link{font-family:var(--mono); font-size:12.5px; color:var(--text-md); border:1px solid var(--glass-border); padding:8px 14px; border-radius:8px; transition:.2s;}
+  .proj-link:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr; gap:40px;}
+  @media(min-width:900px){.contact-grid{grid-template-columns:0.85fr 1.15fr;}}
+  .contact-grid-solo{grid-template-columns:1fr; justify-items:flex-start;}
+  .contact-card-solo{width:100%; max-width:420px; padding:28px;}
+  .contact-item{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
+  .contact-icon{
+    width:42px; height:42px; border-radius:10px; background:var(--glass); border:1px solid var(--glass-border);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-label{font-family:var(--mono); font-size:11px; color:var(--text-lo); text-transform:uppercase; letter-spacing:.05em;}
+  .contact-value{color:var(--text-hi); font-size:15px;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  label{font-family:var(--mono); font-size:12px; color:var(--text-lo); text-transform:uppercase; letter-spacing:.05em; margin-bottom:7px; display:block;}
+  input, textarea{
+    width:100%; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:9px;
+    padding:13px 14px; color:var(--text-hi); font-family:var(--disp); font-size:14.5px; transition:.2s;
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--cyan); background:rgba(255,255,255,0.05);}
+  textarea{resize:vertical; min-height:120px;}
+  .submit-btn{align-self:flex-start;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line); padding:36px 0; margin-top:20px;}
+  .footer-row{display:flex; flex-direction:column; gap:18px; align-items:flex-start; justify-content:space-between;}
+  @media(min-width:640px){.footer-row{flex-direction:row; align-items:center;}}
+  .foot-copy{font-family:var(--mono); font-size:12.5px; color:var(--text-lo);}
+  .foot-links{display:flex; gap:16px;}
+  .foot-link{
+    width:38px; height:38px; border-radius:9px; border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center;
+    color:var(--text-md); transition:.2s;
+  }
+  .foot-link:hover{border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span>sharad.dev</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">// Nagpur, Maharashtra</div>
+          <h1>Sharad <span>Mendhe</span></h1>
+          <div class="hero-role">B.Voc Software Development Student · Aspiring Software Developer<span class="cursor"></span></div>
+          <p class="hero-desc">Passionate about software development, web technologies, databases, and continuous learning. I enjoy solving problems, building practical projects, and exploring new technologies.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+          <div class="badges">
+            <span class="badge">C</span>
+            <span class="badge">PHP</span>
+            <span class="badge">HTML</span>
+            <span class="badge">CSS</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">SQL</span>
+            <span class="badge">MySQL</span>
+            <span class="badge">Jira</span>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <div class="term-bar">
+            <span class="term-dot" style="background:#ff5f57;"></span>
+            <span class="term-dot" style="background:#febc2e;"></span>
+            <span class="term-dot" style="background:#28c840;"></span>
+            <span class="term-title">profile.js</span>
+          </div>
+          <div class="term-body">
+            <div class="term-line" style="animation-delay:.1s"><span class="prompt">$</span> whoami</div>
+            <div class="term-line" style="animation-delay:.3s">Sharad Mendhe — Software Dev Student</div>
+            <div class="term-line" style="animation-delay:.5s">&nbsp;</div>
+            <div class="term-line" style="animation-delay:.7s"><span class="key">const</span> developer = {</div>
+            <div class="term-line" style="animation-delay:.9s">&nbsp;&nbsp;course: <span class="str">"B.Voc Software Dev"</span>,</div>
+            <div class="term-line" style="animation-delay:1.1s">&nbsp;&nbsp;semester: <span class="str">"3rd"</span>,</div>
+            <div class="term-line" style="animation-delay:1.3s">&nbsp;&nbsp;cgpa: 7.3,</div>
+            <div class="term-line" style="animation-delay:1.5s">&nbsp;&nbsp;stack: [<span class="str">"C"</span>, <span class="str">"PHP"</span>, <span class="str">"JS"</span>, <span class="str">"SQL"</span>],</div>
+            <div class="term-line" style="animation-delay:1.7s">&nbsp;&nbsp;learning: <span class="key">true</span></div>
+            <div class="term-line" style="animation-delay:1.9s">};</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num">3rd</div><div class="lbl">Semester</div></div>
+        <div class="stat"><div class="num">7.3</div><div class="lbl">CGPA</div></div>
+        <div class="stat"><div class="num">B.Voc</div><div class="lbl">Software Dev</div></div>
+        <div class="stat"><div class="num">75% / 73%</div><div class="lbl">NASSCOM Assessment</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h2 class="section-title">A student building real skills, one project at a time</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I am a B.Voc Software Development student currently studying in my 3rd semester. I have completed my first year with a CGPA of 7.3.</p>
+          <p>I have a strong interest in software development, web development, database management, and project management. I continuously work on improving my technical skills and gaining practical experience.</p>
+        </div>
+        <div class="card reveal">
+          <div class="eyebrow" style="margin-bottom:16px;">Currently</div>
+          <div class="tl-metrics" style="margin-bottom:14px;">
+            <span class="tl-metric">3rd Semester</span>
+            <span class="tl-metric">7.3 CGPA</span>
+          </div>
+          <p style="font-size:14.5px; color:var(--text-md);">Based in Nagpur, Maharashtra — open to internships and junior developer roles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">Technical Skills</div>
+      <h2 class="section-title">What I work with</h2>
+      <p class="section-sub">Levels are shown honestly — basic, intermediate, or familiar — not inflated.</p>
+      <div class="skills-grid">
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">C Programming</span><span class="level level-intermediate">Intermediate</span></div>
+          <div class="skill-bar"><span style="width:60%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">PHP</span><span class="level level-basic">Basic</span></div>
+          <div class="skill-bar"><span style="width:38%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">HTML</span><span class="level level-intermediate">Intermediate</span></div>
+          <div class="skill-bar"><span style="width:65%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">CSS</span><span class="level level-intermediate">Intermediate</span></div>
+          <div class="skill-bar"><span style="width:60%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">JavaScript</span><span class="level level-basic">Basic</span></div>
+          <div class="skill-bar"><span style="width:35%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">SQL</span><span class="level level-basic">Basic</span></div>
+          <div class="skill-bar"><span style="width:40%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">MySQL</span><span class="level level-basic">Basic</span></div>
+          <div class="skill-bar"><span style="width:40%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">Jira</span><span class="level level-familiar">Familiar</span></div>
+          <div class="skill-bar"><span style="width:25%"></span></div>
+        </div>
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="skill-name">Problem Solving</span><span class="level level-intermediate">Intermediate</span></div>
+          <div class="skill-bar"><span style="width:60%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT MANAGEMENT / JIRA -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Project Management</div>
+      <h2 class="section-title">Jira</h2>
+      <div class="card jira-card reveal">
+        <div class="jira-icon">J</div>
+        <div>
+          <h3 style="color:var(--text-hi); font-size:18px; margin-bottom:6px;">Jira for project tracking</h3>
+          <p style="font-size:14.5px; color:var(--text-md);">Basic experience using Jira for project management, task tracking, issue management, and organizing project activities.</p>
+          <div class="jira-tags">
+            <span class="badge">Task Tracking</span>
+            <span class="badge">Issue Management</span>
+            <span class="badge">Project Organization</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow">Education</div>
+      <h2 class="section-title">Academic timeline</h2>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="tl-tag">Current</span>
+          <h3>B.Voc in Software Development</h3>
+          <div class="tl-org">St. Vincent Pallotti College, Nagpur</div>
+          <div class="tl-metrics">
+            <span class="tl-metric">3rd Semester</span>
+            <span class="tl-metric">First Year CGPA: 7.3</span>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-tag">Higher Secondary</span>
+          <h3>12th Standard</h3>
+          <div class="tl-metrics"><span class="tl-metric">57.50%</span></div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-tag">Secondary</span>
+          <h3>10th Standard</h3>
+          <div class="tl-metrics"><span class="tl-metric">73%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NASSCOM -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Assessment</div>
+      <h2 class="section-title">NASSCOM Assessment</h2>
+      <div class="achieve">
+        <div class="card achieve-card reveal">
+          <div class="achieve-num">First Attempt <span>75%</span></div>
+          <div class="achieve-lbl">NASSCOM Assessment</div>
+        </div>
+        <div class="card achieve-card reveal">
+          <div class="achieve-num">Second Attempt <span>73%</span></div>
+          <div class="achieve-lbl">NASSCOM Assessment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS OF INTEREST -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Focus Areas</div>
+      <h2 class="section-title">Areas of interest</h2>
+      <div class="chip-grid">
+        <div class="card chip-card reveal"><div class="chip-icon">💻</div><div class="chip-label">Software Development</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">🌐</div><div class="chip-label">Web Development</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">🗄️</div><div class="chip-label">Database Management</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">📋</div><div class="chip-label">Project Management</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">🧩</div><div class="chip-label">Problem Solving</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">📈</div><div class="chip-label">Learning New Technologies</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Strengths</div>
+      <h2 class="section-title">How I work</h2>
+      <div class="chip-grid">
+        <div class="card chip-card reveal"><div class="chip-icon">⚡</div><div class="chip-label">Quick Learner</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">🧩</div><div class="chip-label">Problem Solving</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">🤝</div><div class="chip-label">Teamwork</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">🔄</div><div class="chip-label">Adaptability</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">✅</div><div class="chip-label">Responsible & Consistent</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">📚</div><div class="chip-label">Willingness to Learn</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Beyond Code</div>
+      <h2 class="section-title">Hobbies &amp; interests</h2>
+      <div class="chip-grid">
+        <div class="card chip-card reveal"><div class="chip-icon">🎯</div><div class="chip-label">Learning New Skills</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">📖</div><div class="chip-label">Reading Books</div></div>
+        <div class="card chip-card reveal"><div class="chip-icon">♟️</div><div class="chip-label">Playing Chess</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Work</div>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Placeholder entries below — swap in real project names, descriptions, and links whenever you're ready.</p>
+      <div class="proj-grid">
+        <div class="card proj-card reveal">
+          <div class="proj-top">
+            <span class="proj-name">Project One</span>
+            <span class="placeholder-tag">Placeholder</span>
+          </div>
+          <p class="proj-desc">A short description of this project goes here — what it does and the problem it solves.</p>
+          <div class="proj-tech"><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span></div>
+          <div class="proj-links">
+            <a href="#" class="proj-link">GitHub</a>
+            <a href="#" class="proj-link">Live Demo</a>
+          </div>
+        </div>
+        <div class="card proj-card reveal">
+          <div class="proj-top">
+            <span class="proj-name">Project Two</span>
+            <span class="placeholder-tag">Placeholder</span>
+          </div>
+          <p class="proj-desc">A short description of this project goes here — what it does and the problem it solves.</p>
+          <div class="proj-tech"><span class="badge">PHP</span><span class="badge">MySQL</span></div>
+          <div class="proj-links">
+            <a href="#" class="proj-link">GitHub</a>
+            <a href="#" class="proj-link">Live Demo</a>
+          </div>
+        </div>
+        <div class="card proj-card reveal">
+          <div class="proj-top">
+            <span class="proj-name">Project Three</span>
+            <span class="placeholder-tag">Placeholder</span>
+          </div>
+          <p class="proj-desc">A short description of this project goes here — what it does and the problem it solves.</p>
+          <div class="proj-tech"><span class="badge">C</span><span class="badge">SQL</span></div>
+          <div class="proj-links">
+            <a href="#" class="proj-link">GitHub</a>
+            <a href="#" class="proj-link">Live Demo</a>
+          </div>
+        </div>
+        <div class="card proj-card reveal">
+          <div class="proj-top">
+            <span class="proj-name">Project Four</span>
+            <span class="placeholder-tag">Placeholder</span>
+          </div>
+          <p class="proj-desc">A short description of this project goes here — what it does and the problem it solves.</p>
+          <div class="proj-tech"><span class="badge">HTML</span><span class="badge">CSS</span></div>
+          <div class="proj-links">
+            <a href="#" class="proj-link">GitHub</a>
+            <a href="#" class="proj-link">Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="contact-grid contact-grid-solo">
+        <div class="card reveal contact-card-solo">
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><div class="contact-label">Email</div><div class="contact-value">sharadmendhe13@gmail.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><div class="contact-label">Phone</div><div class="contact-value">9307217058</div></div>
+          </div>
+          <div class="contact-item" style="margin-bottom:0;">
+            <div class="contact-icon">📍</div>
+            <div><div class="contact-label">Location</div><div class="contact-value">Nagpur, Maharashtra</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="foot-copy">© 2026 Sharad Mendhe. All Rights Reserved.</div>
+    <div class="foot-links">
+      <a href="#" class="foot-link" aria-label="GitHub" title="Edit with your GitHub URL">GH</a>
+      <a href="#" class="foot-link" aria-label="LinkedIn" title="Edit with your LinkedIn URL">in</a>
+      <a href="mailto:sharadmendhe13@gmail.com" class="foot-link" aria-label="Email">✉</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
